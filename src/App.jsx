@@ -1,13 +1,10 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
+import Lenis from 'lenis';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 import CountUp from 'react-countup';
-import { ArrowRight, Download, Mail, Github, Linkedin, Twitter, Instagram, Menu, X, Sparkles, Code2, BrainCircuit, Cpu, Rocket, BadgeCheck, GraduationCap, Briefcase, Telescope, Send } from 'lucide-react';
+import { ArrowRight, Download, Mail, Github, Linkedin, Twitter, Instagram, Menu, X, Sparkles, BrainCircuit, Rocket, BadgeCheck, Briefcase, Send } from 'lucide-react';
 import { Tilt } from 'react-tilt';
-import { Canvas } from '@react-three/fiber';
-import { OrbitControls, Float, Sphere, MeshDistortMaterial } from '@react-three/drei';
-import Lenis from 'lenis';
-import { Link } from 'react-router-dom';
 
 const navItems = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Education', 'Certifications', 'Achievements', 'Contact'];
 
@@ -73,24 +70,7 @@ const achievements = [
   { title: 'Community', value: '1000+ Students Mentored' }
 ];
 
-function HeroScene() {
-  return (
-    <Canvas camera={{ position: [0, 0, 4], fov: 45 }}>
-      <ambientLight intensity={0.8} />
-      <directionalLight position={[3, 3, 3]} intensity={1.2} />
-      <Float speed={2} rotationIntensity={0.4} floatIntensity={0.8}>
-        <mesh>
-          <icosahedronGeometry args={[1.2, 2]} />
-          <MeshDistortMaterial color="#3B82F6" emissive="#1d4ed8" emissiveIntensity={0.5} roughness={0.2} metalness={0.2} />
-        </mesh>
-      </Float>
-      <Sphere args={[0.55, 64, 64]}>
-        <meshStandardMaterial color="#8B5CF6" emissive="#7c3aed" emissiveIntensity={0.4} />
-      </Sphere>
-      <OrbitControls enableZoom={false} autoRotate autoRotateSpeed={3} />
-    </Canvas>
-  );
-}
+const HeroScene = lazy(() => import('./components/HeroScene').then((module) => ({ default: module.HeroScene })));
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -172,7 +152,9 @@ function App() {
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="relative h-[420px] rounded-[2rem] border border-white/10 bg-white/10 p-4 shadow-2xl shadow-black/30 backdrop-blur-xl">
             <div className="absolute inset-0 rounded-[2rem] border border-brand/20" />
-            <HeroScene />
+            <Suspense fallback={<div className="flex h-full items-center justify-center text-sm text-gray-400">Loading 3D scene...</div>}>
+              <HeroScene />
+            </Suspense>
           </motion.div>
         </section>
 
