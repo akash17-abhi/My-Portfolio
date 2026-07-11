@@ -1,0 +1,7 @@
+Akash
+AI & ML Engineer | Full Stack Web Developer
+Email: akash@example.com
+Portfolio: akash.dev
+Skills: Python, Java, JavaScript, React, Tailwind, Flask, FastAPI, NumPy, Pandas, TensorFlow, PyTorch, Docker
+Projects: AI Resume Analyzer, News Website, Love Calculator
+Experience: AI/ML development, full-stack web products, open source contributions
