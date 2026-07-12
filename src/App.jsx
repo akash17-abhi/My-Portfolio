@@ -172,7 +172,7 @@ function App() {
           <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
             <h1 className="text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-7xl">
               Hi, I&apos;m <span className="bg-gradient-to-r from-brand via-secondary to-accent bg-clip-text text-transparent">{profile.name}</span>
-            </h1
+            </h1>
             <div className="mt-5 text-2xl font-medium text-gray-300 sm:text-3xl">
               <TypeAnimation sequence={[...profile.roleTypes.flatMap((role) => [role, 1500])]} repeat={Infinity} />
             </div>
