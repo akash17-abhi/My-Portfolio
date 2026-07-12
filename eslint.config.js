@@ -32,7 +32,7 @@ export default [
       ...react.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
       'react/react-in-jsx-scope': 'off',
-      'react/no-unknown-property': ['error', { ignore: ['args', 'emissive', 'emissiveIntensity', 'intensity', 'position', 'roughness', 'metalness', 'rotation'] }],
+      'react/no-unknown-property': ['error', { ignore: ['args', 'emissive', 'emissiveIntensity', 'intensity', 'position', 'roughness', 'metalness', 'rotation', 'wireframe', 'transparent', 'opacity'] }],
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }]
     }
   }

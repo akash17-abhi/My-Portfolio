@@ -29,7 +29,7 @@ function AnimatedGroup() {
 
 export function HeroScene() {
   return (
-    <Canvas camera={{ position: [0, 0, 4], fov: 45 }}>
+    <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0, 4], fov: 45 }} gl={{ antialias: false, powerPreference: 'high-performance' }}>
       <ambientLight intensity={0.65} />
       <directionalLight position={[3, 3, 3]} intensity={1.1} />
       <pointLight position={[-2, 1.5, 2]} color="#38bdf8" intensity={0.6} />

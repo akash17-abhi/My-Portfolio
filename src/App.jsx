@@ -112,11 +112,13 @@ const achievements = [
 ];
 
 const HeroScene = lazy(() => import('./components/HeroScene').then((module) => ({ default: module.HeroScene })));
+const SiteBackgroundScene = lazy(() => import('./components/SiteBackgroundScene').then((module) => ({ default: module.SiteBackgroundScene })));
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('Home');
   const [contactStatus, setContactStatus] = useState('');
+  const [showBackground3D, setShowBackground3D] = useState(false);
 
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.2 });
@@ -143,6 +145,15 @@ function App() {
     };
   }, []);
 
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
+    const updateBackground = () => setShowBackground3D(mediaQuery.matches);
+
+    updateBackground();
+    mediaQuery.addEventListener('change', updateBackground);
+    return () => mediaQuery.removeEventListener('change', updateBackground);
+  }, []);
+
   const handleContactSubmit = (event) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
@@ -153,7 +164,14 @@ function App() {
   };
 
   return (
-    <div className="min-h-screen bg-transparent text-white">
+    <div className="isolate min-h-screen bg-transparent text-white">
+      {showBackground3D && (
+        <Suspense fallback={null}>
+          <div className="pointer-events-none fixed inset-0 -z-10 hidden opacity-70 md:block" aria-hidden="true">
+            <SiteBackgroundScene />
+          </div>
+        </Suspense>
+      )}
       <div className="fixed inset-0 -z-10 overflow-hidden">
         <div className="absolute left-[-10%] top-0 h-64 w-64 rounded-full bg-brand/20 blur-3xl" />
         <div className="absolute bottom-0 right-[-5%] h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
