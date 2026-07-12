@@ -15,7 +15,7 @@ const profile = {
     'Python Developer',
     'Problem Solver'
   ],
-  heroDescription: 'I am a B.Tech Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning at Brainware University. I am passionate about AI, software development, and solving real-world problems through technology. I enjoy building intelligent web applications, continuously learning new technologies, and strengthening my skills in programming, machine learning, and modern software development.',
+  heroDescription: 'I build thoughtful web and AI-focused applications with Python, React, and a strong computer-science foundation. I am currently seeking internship and entry-level opportunities where I can contribute and grow.',
   resumeLink: '/resume.txt',
   email: 'akashsarkar.me.17@gmail.com',
   github: 'https://github.com/akash17-abhi',
@@ -23,8 +23,8 @@ const profile = {
   twitter: '',
   instagram: '',
   aboutTitle: 'About Me',
-  aboutSubtitle: 'Aspiring AI Engineer | Full-Stack Web Developer | Lifelong Learner',
-  aboutDescription: 'I am currently pursuing a Bachelor of Technology in Computer Science Engineering with a specialization in Artificial Intelligence and Machine Learning at Brainware University. I have a strong foundation in Python, Java, Object-Oriented Programming, Data Structures, Database Management Systems, SQL, Operating Systems, Computer Networks, and basic Cloud Computing. I enjoy developing AI-powered web applications and continuously improving my technical and problem-solving skills. My goal is to become an AI Engineer who builds innovative, scalable, and impactful software solutions that solve real-world challenges.',
+  aboutSubtitle: 'AI & ML student building practical, user-focused software.',
+  aboutDescription: 'I am pursuing a B.Tech in Computer Science Engineering with a specialization in Artificial Intelligence and Machine Learning at Brainware University. My foundation spans Python, Java, data structures, databases, operating systems, networks, and modern web development. I enjoy turning that knowledge into clear, useful applications and improving the details that make a product reliable and enjoyable to use.',
   contactTitle: 'Ready to collaborate on AI and software solutions.',
   contactDescription: 'Open to internships and full-stack development opportunities in artificial intelligence, machine learning, and modern web applications.',
   education: [
@@ -56,11 +56,10 @@ const sectionMotion = {
 };
 
 const stats = [
-  { label: 'Projects Completed', value: 3 },
-  { label: 'Technologies Covered', value: 20 },
-  { label: 'AI Concepts Explored', value: 8 },
-  { label: 'GitHub Repositories', value: 6 },
-  { label: 'Learning Hours', value: 1200 }
+  { label: 'Selected Projects', value: 3, suffix: '+' },
+  { label: 'Core Skill Areas', value: 6 },
+  { label: 'Current CGPA', value: 8.8, decimals: 1, suffix: ' / 10' },
+  { label: 'Academic Programs', value: 2 }
 ];
 
 const skills = [
@@ -77,6 +76,7 @@ const projects = [
     title: 'AI Resume Analyzer',
     description: 'A recruitment-focused application that extracts skills, analyzes resume structure, and provides actionable improvement suggestions using NLP.',
     tech: ['React', 'Flask', 'Python', 'Tailwind'],
+    focus: 'NLP-powered resume feedback',
     github: '',
     demo: ''
   },
@@ -84,6 +84,7 @@ const projects = [
     title: 'News Website',
     description: 'A responsive news platform with category filtering, search, and polished content presentation.',
     tech: ['React', 'Node.js', 'MongoDB'],
+    focus: 'Search and category discovery',
     github: '',
     demo: ''
   },
@@ -91,6 +92,7 @@ const projects = [
     title: 'Love Calculator',
     description: 'An interactive frontend experience built with smooth animations and modern UI patterns.',
     tech: ['HTML', 'CSS', 'JavaScript'],
+    focus: 'Interactive UI and motion design',
     github: '',
     demo: ''
   }
@@ -165,6 +167,7 @@ function App() {
 
   return (
     <div className="isolate min-h-screen bg-transparent text-white">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
       {showBackground3D && (
         <Suspense fallback={null}>
           <div className="pointer-events-none fixed inset-0 -z-10 hidden opacity-70 md:block" aria-hidden="true">
@@ -184,20 +187,20 @@ function App() {
       <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/50 backdrop-blur-xl">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <a href="#home" className="text-lg font-semibold tracking-wide text-white">{profile.name}<span className="text-brand">.</span></a>
-          <div className="hidden items-center gap-6 md:flex">
+          <div className="hidden items-center gap-6 lg:flex">
             {navItems.map((item) => (
-              <a key={item} href={`#${item.toLowerCase()}`} className={`text-sm transition ${activeSection.toLowerCase() === item.toLowerCase() ? 'text-brand' : 'text-gray-300 hover:text-white'}`}>
+              <a key={item} href={`#${item.toLowerCase()}`} aria-current={activeSection.toLowerCase() === item.toLowerCase() ? 'page' : undefined} className={`text-sm transition ${activeSection.toLowerCase() === item.toLowerCase() ? 'text-brand' : 'text-gray-300 hover:text-white'}`}>
                 {item}
               </a>
             ))}
           </div>
-          <button type="button" className="rounded-full border border-white/10 p-2 md:hidden" onClick={() => setMenuOpen((isOpen) => !isOpen)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}>
+          <button type="button" className="rounded-full border border-white/10 p-2 lg:hidden" onClick={() => setMenuOpen((isOpen) => !isOpen)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </nav>
         <AnimatePresence>
           {menuOpen && (
-            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-white/10 bg-slate-950/90 md:hidden">
+            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-white/10 bg-slate-950/90 lg:hidden">
               <div id="mobile-navigation" className="flex flex-col gap-3 px-4 py-4">
                 {navItems.map((item) => (
                   <a key={item} href={`#${item.toLowerCase()}`} className="text-sm text-gray-300" onClick={() => setMenuOpen(false)}>{item}</a>
@@ -208,9 +211,10 @@ function App() {
         </AnimatePresence>
       </header>
 
-      <main>
+      <main id="main-content">
         <motion.section id="home" {...sectionMotion} className="mx-auto grid min-h-[90vh] max-w-7xl items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-32">
           <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-2 text-sm font-medium text-sky-100"><span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_rgba(34,211,238,0.9)]" /> Available for internships and entry-level roles</p>
             <h1 className="text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-7xl">
               Hi, I&apos;m <span className="bg-gradient-to-r from-brand via-secondary to-accent bg-clip-text text-transparent">{profile.name}</span>
             </h1>
@@ -250,10 +254,10 @@ function App() {
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              {stats.map((stat, index) => (
+              {stats.map((stat) => (
                 <motion.div whileHover={{ y: -6, scale: 1.02 }} key={stat.label} className="glass-panel rounded-[1.5rem] p-6">
                   <div className="text-3xl font-semibold text-white">
-                    <CountUp end={stat.value} duration={2.5} />{index === 4 ? '+' : ''}
+                    <CountUp end={stat.value} decimals={stat.decimals ?? 0} duration={2.5} />{stat.suffix ?? ''}
                   </div>
                   <p className="mt-2 text-sm text-gray-400">{stat.label}</p>
                 </motion.div>
@@ -296,6 +300,7 @@ function App() {
                   <div className="mb-5 h-36 rounded-[1.25rem] bg-gradient-to-br from-brand/40 via-secondary/30 to-accent/30" />
                   <h3 className="text-xl font-semibold text-white">{project.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-gray-400">{project.description}</p>
+                  <p className="mt-4 border-l-2 border-accent/60 pl-3 text-xs font-medium uppercase tracking-[0.14em] text-sky-200">Focus: {project.focus}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {project.tech.map((tech) => <span key={tech} className="rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs text-gray-300">{tech}</span>)}
                   </div>
@@ -305,6 +310,7 @@ function App() {
                       {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-accent px-4 py-2 text-sm text-white">Live Demo</a>}
                     </div>
                   )}
+                  {!project.github && !project.demo && <p className="mt-6 text-sm text-gray-500">Source and demo links are available on request.</p>}
                 </motion.div>
               </Tilt>
             ))}
@@ -410,7 +416,7 @@ function App() {
         <div className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h3 className="text-lg font-semibold text-white">{profile.name}<span className="text-brand">.</span></h3>
-            <p className="mt-2 text-sm text-gray-400">{profile.footerDescription}</p>
+            <p className="mt-2 text-sm text-gray-400">© {new Date().getFullYear()} {profile.name}. {profile.footerDescription}</p>
           </div>
           <div className="flex gap-4 text-gray-400">
             <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile" className="hover:text-white"><Github size={18} /></a>
