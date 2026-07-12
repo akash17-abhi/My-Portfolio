@@ -3,7 +3,7 @@ import Lenis from 'lenis';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 import CountUp from 'react-countup';
-import { ArrowRight, Download, Mail, Github, Linkedin, Twitter, Instagram, Menu, X, Sparkles, BrainCircuit, Rocket, BadgeCheck, Briefcase, Send } from 'lucide-react';
+import { ArrowRight, Download, Mail, Github, Linkedin, Twitter, Instagram, Menu, X, BrainCircuit, Rocket, Briefcase, Send } from 'lucide-react';
 import { Tilt } from 'react-tilt';
 
 const profile = {
@@ -46,7 +46,7 @@ const profile = {
   footerDescription: 'Built with React, Tailwind CSS, Framer Motion, and Three.js.'
 };
 
-const navItems = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Education', 'Certifications', 'Achievements', 'Contact'];
+const navItems = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Education', 'Achievements', 'Contact'];
 
 const sectionMotion = {
   initial: { opacity: 0, y: 40, scale: 0.99 },
@@ -77,26 +77,24 @@ const projects = [
     title: 'AI Resume Analyzer',
     description: 'A recruitment-focused application that extracts skills, analyzes resume structure, and provides actionable improvement suggestions using NLP.',
     tech: ['React', 'Flask', 'Python', 'Tailwind'],
-    github: '#',
-    demo: '#'
+    github: '',
+    demo: ''
   },
   {
     title: 'News Website',
     description: 'A responsive news platform with category filtering, search, and polished content presentation.',
     tech: ['React', 'Node.js', 'MongoDB'],
-    github: '#',
-    demo: '#'
+    github: '',
+    demo: ''
   },
   {
     title: 'Love Calculator',
     description: 'An interactive frontend experience built with smooth animations and modern UI patterns.',
     tech: ['HTML', 'CSS', 'JavaScript'],
-    github: '#',
-    demo: '#'
+    github: '',
+    demo: ''
   }
 ];
-
-const certifications = [];
 
 const experiences = [
   { title: 'B.Tech CSE Student', company: 'Brainware University', period: '2024 – Present', description: 'Pursuing AI & ML coursework while building web and machine learning projects that solve real-world problems.', icon: BrainCircuit },
@@ -118,14 +116,16 @@ const HeroScene = lazy(() => import('./components/HeroScene').then((module) => (
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('Home');
+  const [contactStatus, setContactStatus] = useState('');
 
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.2 });
+    let animationFrameId;
     const raf = (time) => {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      animationFrameId = requestAnimationFrame(raf);
     };
-    requestAnimationFrame(raf);
+    animationFrameId = requestAnimationFrame(raf);
 
     const sections = document.querySelectorAll('section[id]');
     const observer = new IntersectionObserver((entries) => {
@@ -136,8 +136,21 @@ function App() {
       });
     }, { threshold: 0.45 });
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+      observer.disconnect();
+      lenis.destroy();
+    };
   }, []);
+
+  const handleContactSubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const body = `Name: ${formData.get('name')}\nEmail: ${formData.get('email')}\n\n${formData.get('message')}`;
+
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(formData.get('subject'))}&body=${encodeURIComponent(body)}`;
+    setContactStatus('Your email app should open with your message ready to send.');
+  };
 
   return (
     <div className="min-h-screen bg-transparent text-white">
@@ -160,14 +173,14 @@ function App() {
               </a>
             ))}
           </div>
-          <button className="rounded-full border border-white/10 p-2 md:hidden" onClick={() => setMenuOpen(!menuOpen)}>
+          <button type="button" className="rounded-full border border-white/10 p-2 md:hidden" onClick={() => setMenuOpen((isOpen) => !isOpen)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </nav>
         <AnimatePresence>
           {menuOpen && (
             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-white/10 bg-slate-950/90 md:hidden">
-              <div className="flex flex-col gap-3 px-4 py-4">
+              <div id="mobile-navigation" className="flex flex-col gap-3 px-4 py-4">
                 {navItems.map((item) => (
                   <a key={item} href={`#${item.toLowerCase()}`} className="text-sm text-gray-300" onClick={() => setMenuOpen(false)}>{item}</a>
                 ))}
@@ -199,7 +212,7 @@ function App() {
               <HeroScene />
             </Suspense>
           </motion.div>
-        </section>
+        </motion.section>
 
         <motion.section id="about" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -229,7 +242,7 @@ function App() {
               ))}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         <motion.section id="skills" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12">
@@ -248,7 +261,7 @@ function App() {
               </motion.div>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         <motion.section id="projects" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -268,15 +281,17 @@ function App() {
                   <div className="mt-5 flex flex-wrap gap-2">
                     {project.tech.map((tech) => <span key={tech} className="rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs text-gray-300">{tech}</span>)}
                   </div>
-                  <div className="mt-6 flex gap-3">
-                    <a href={project.github} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm text-gray-200">GitHub</a>
-                    <a href={project.demo} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-accent px-4 py-2 text-sm text-white">Live Demo</a>
-                  </div>
+                  {(project.github || project.demo) && (
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm text-gray-200">GitHub</a>}
+                      {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-accent px-4 py-2 text-sm text-white">Live Demo</a>}
+                    </div>
+                  )}
                 </motion.div>
               </Tilt>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         <motion.section id="experience" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12">
@@ -294,7 +309,7 @@ function App() {
               </motion.div>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         <motion.section id="education" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12">
@@ -318,26 +333,7 @@ function App() {
               </div>
             ))}
           </div>
-        </section>
-
-        <motion.section id="certifications" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <p className="text-sm uppercase tracking-[0.35em] text-brand">Certifications</p>
-            <h2 className="section-title">Credentials earned across AI, web development, and cloud technologies.</h2>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {certifications.map((cert, index) => (
-              <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.08 }} key={cert.title} className="glass-panel rounded-[1.5rem] p-7">
-                <div className="mb-4 inline-flex rounded-full border border-accent/20 bg-accent/10 p-3 text-accent"><BadgeCheck size={18} /></div>
-                <h3 className="text-lg font-semibold text-white">{cert.title}</h3>
-                <p className="mt-2 text-sm text-gray-400">Issuer: {cert.issuer}</p>
-                <p className="mt-2 text-sm text-gray-400">Date: {cert.date}</p>
-                <p className="mt-2 text-sm text-gray-400">Category: {cert.category}</p>
-                <a href={cert.link} className="mt-6 inline-flex items-center gap-2 text-sm text-brand">View Credential <ArrowRight size={16} /></a>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+        </motion.section>
 
         <motion.section id="achievements" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12">
@@ -352,7 +348,7 @@ function App() {
               </motion.div>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         <motion.section id="contact" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
@@ -362,8 +358,8 @@ function App() {
               <p className="mt-4 text-gray-400">{profile.contactDescription}</p>
               <div className="mt-8 space-y-3 text-sm text-gray-300">
                 <a href={`mailto:${profile.email}`} className="flex items-center gap-3"><Mail size={16} /> {profile.email}</a>
-                <a href={profile.github} className="flex items-center gap-3"><Github size={16} /> {profile.github.replace('https://', '')}</a>
-                <a href={profile.linkedin} className="flex items-center gap-3"><Linkedin size={16} /> {profile.linkedin.replace('https://', '')}</a>
+                <a href={profile.github} target="_blank" rel="noreferrer" className="flex items-center gap-3"><Github size={16} /> {profile.github.replace('https://', '')}</a>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-3"><Linkedin size={16} /> {profile.linkedin.replace('https://', '')}</a>
                 {profile.twitter && (
                   <a href={profile.twitter} className="flex items-center gap-3"><Twitter size={16} /> {profile.twitter.replace('https://', '')}</a>
                 )}
@@ -373,18 +369,23 @@ function App() {
               </div>
             </div>
             <div className="glass-panel rounded-[2rem] p-8">
-              <form className="space-y-4">
+              <form className="space-y-4" onSubmit={handleContactSubmit}>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <input className="rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none ring-0" placeholder="Your Name" />
-                  <input className="rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none ring-0" placeholder="Email" />
+                  <label className="sr-only" htmlFor="contact-name">Your name</label>
+                  <input id="contact-name" name="name" autoComplete="name" required className="rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" placeholder="Your Name" />
+                  <label className="sr-only" htmlFor="contact-email">Email address</label>
+                  <input id="contact-email" name="email" type="email" autoComplete="email" required className="rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" placeholder="Email" />
                 </div>
-                <input className="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none ring-0" placeholder="Subject" />
-                <textarea rows="5" className="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none ring-0" placeholder="Message"></textarea>
-                <button className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-accent px-5 py-3 text-sm font-medium text-white">Send Message <Send size={16} /></button>
+                <label className="sr-only" htmlFor="contact-subject">Subject</label>
+                <input id="contact-subject" name="subject" required className="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" placeholder="Subject" />
+                <label className="sr-only" htmlFor="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows="5" required className="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" placeholder="Message" />
+                <button type="submit" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-accent px-5 py-3 text-sm font-medium text-white">Send Message <Send size={16} /></button>
+                {contactStatus && <p className="text-sm text-gray-300" role="status">{contactStatus}</p>}
               </form>
             </div>
           </div>
-        </section>
+        </motion.section>
       </main>
 
       <footer className="border-t border-white/10 bg-slate-950/50 px-4 py-8 sm:px-6 lg:px-8">
@@ -394,8 +395,8 @@ function App() {
             <p className="mt-2 text-sm text-gray-400">{profile.footerDescription}</p>
           </div>
           <div className="flex gap-4 text-gray-400">
-            <a href={profile.github} className="hover:text-white"><Github size={18} /></a>
-            <a href={profile.linkedin} className="hover:text-white"><Linkedin size={18} /></a>
+            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile" className="hover:text-white"><Github size={18} /></a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="hover:text-white"><Linkedin size={18} /></a>
             {profile.twitter && <a href={profile.twitter} className="hover:text-white"><Twitter size={18} /></a>}
             {profile.instagram && <a href={profile.instagram} className="hover:text-white"><Instagram size={18} /></a>}
           </div>
