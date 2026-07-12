@@ -8,7 +8,6 @@ import { Tilt } from 'react-tilt';
 
 const profile = {
   name: 'Akash Sarkar',
-  introTag: 'Building Intelligent AI Solutions & Modern Web Applications',
   roleTypes: [
     'B.Tech CSE (AI & ML) Student',
     'Aspiring AI Engineer',
@@ -171,12 +170,9 @@ function App() {
       <main>
         <section id="home" className="mx-auto grid min-h-[90vh] max-w-7xl items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-32">
           <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-2 text-sm text-brand">
-              <Sparkles size={16} /> {profile.introTag}
-            </div>
             <h1 className="text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-7xl">
               Hi, I&apos;m <span className="bg-gradient-to-r from-brand via-secondary to-accent bg-clip-text text-transparent">{profile.name}</span>
-            </h1>
+            </h1
             <div className="mt-5 text-2xl font-medium text-gray-300 sm:text-3xl">
               <TypeAnimation sequence={[...profile.roleTypes.flatMap((role) => [role, 1500])]} repeat={Infinity} />
             </div>
