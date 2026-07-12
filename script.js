@@ -70,7 +70,7 @@ function animateCounters() {
 
 function typeEffect() {
   const el = document.querySelector('#typed-text');
-  const phrases = ['AI & Machine Learning Engineer', 'Full Stack Web Developer', 'Open Source Enthusiast'];
+  const phrases = ['B.Tech CSE (AI & ML) Student', 'Aspiring AI Engineer', 'Full-Stack Web Developer', 'Python Developer', 'Problem Solver'];
   let phraseIndex = 0;
   let charIndex = 0;
   let deleting = false;

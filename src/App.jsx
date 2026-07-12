@@ -6,68 +6,105 @@ import CountUp from 'react-countup';
 import { ArrowRight, Download, Mail, Github, Linkedin, Twitter, Instagram, Menu, X, Sparkles, BrainCircuit, Rocket, BadgeCheck, Briefcase, Send } from 'lucide-react';
 import { Tilt } from 'react-tilt';
 
+const profile = {
+  name: 'Akash Sarkar',
+  introTag: 'Building Intelligent AI Solutions & Modern Web Applications',
+  roleTypes: [
+    'B.Tech CSE (AI & ML) Student',
+    'Aspiring AI Engineer',
+    'Full-Stack Web Developer',
+    'Python Developer',
+    'Problem Solver'
+  ],
+  heroDescription: 'I am a B.Tech Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning at Brainware University. I am passionate about AI, software development, and solving real-world problems through technology. I enjoy building intelligent web applications, continuously learning new technologies, and strengthening my skills in programming, machine learning, and modern software development.',
+  resumeLink: '/resume.txt',
+  email: 'akashsarkar.me.17@gmail.com',
+  github: 'https://github.com/akash17-abhi',
+  linkedin: 'https://linkedin.com/in/akash-sarkar-abba41266',
+  twitter: '',
+  instagram: '',
+  aboutTitle: 'About Me',
+  aboutSubtitle: 'Aspiring AI Engineer | Full-Stack Web Developer | Lifelong Learner',
+  aboutDescription: 'I am currently pursuing a Bachelor of Technology in Computer Science Engineering with a specialization in Artificial Intelligence and Machine Learning at Brainware University. I have a strong foundation in Python, Java, Object-Oriented Programming, Data Structures, Database Management Systems, SQL, Operating Systems, Computer Networks, and basic Cloud Computing. I enjoy developing AI-powered web applications and continuously improving my technical and problem-solving skills. My goal is to become an AI Engineer who builds innovative, scalable, and impactful software solutions that solve real-world challenges.',
+  contactTitle: 'Ready to collaborate on AI and software solutions.',
+  contactDescription: 'Open to internships and full-stack development opportunities in artificial intelligence, machine learning, and modern web applications.',
+  education: [
+    {
+      degree: 'Bachelor of Technology (B.Tech)',
+      major: 'Computer Science Engineering (Artificial Intelligence & Machine Learning)',
+      institution: 'Brainware University',
+      period: '2024 – Present',
+      grade: 'CGPA: 8.80'
+    },
+    {
+      degree: 'Diploma in Mechanical Engineering',
+      major: '',
+      institution: 'Birla Institute of Technology',
+      period: '2020 – 2023',
+      grade: 'OGPA: 8.20'
+    }
+  ],
+  footerDescription: 'Built with React, Tailwind CSS, Framer Motion, and Three.js.'
+};
+
 const navItems = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Education', 'Certifications', 'Achievements', 'Contact'];
 
 const stats = [
-  { label: 'Projects Completed', value: 15 },
-  { label: 'Technologies Learned', value: 30 },
-  { label: 'Certifications', value: 8 },
-  { label: 'GitHub Repositories', value: 20 },
-  { label: 'Coding Hours', value: 2500 }
+  { label: 'Projects Completed', value: 3 },
+  { label: 'Technologies Covered', value: 20 },
+  { label: 'AI Concepts Explored', value: 8 },
+  { label: 'GitHub Repositories', value: 6 },
+  { label: 'Learning Hours', value: 1200 }
 ];
 
 const skills = [
-  { title: 'Programming', items: ['Python', 'Java', 'JavaScript', 'C'] },
-  { title: 'Frontend', items: ['HTML', 'CSS', 'React', 'Tailwind'] },
-  { title: 'Backend', items: ['Flask', 'FastAPI', 'Node.js'] },
-  { title: 'Database', items: ['MongoDB', 'MySQL'] },
-  { title: 'AI/ML', items: ['NumPy', 'Pandas', 'Scikit-learn', 'TensorFlow', 'PyTorch', 'LLMs'] },
-  { title: 'Tools', items: ['Git', 'GitHub', 'Docker', 'VS Code'] }
+  { title: 'Programming', items: ['Python', 'Java', 'OOP', 'Data Structures'] },
+  { title: 'Web Development', items: ['HTML', 'CSS', 'JavaScript', 'React', 'Tailwind'] },
+  { title: 'Backend', items: ['Flask', 'FastAPI', 'Node.js', 'Express'] },
+  { title: 'Database', items: ['SQL', 'MongoDB', 'DBMS'] },
+  { title: 'AI & ML', items: ['NumPy', 'Pandas', 'Scikit-learn', 'TensorFlow', 'PyTorch'] },
+  { title: 'Tools', items: ['Git', 'GitHub', 'VS Code', 'Cloud Fundamentals'] }
 ];
 
 const projects = [
   {
     title: 'AI Resume Analyzer',
-    description: 'A smart resume screening app that extracts skills and suggests gaps using NLP.',
+    description: 'A recruitment-focused application that extracts skills, analyzes resume structure, and provides actionable improvement suggestions using NLP.',
     tech: ['React', 'Flask', 'Python', 'Tailwind'],
     github: '#',
     demo: '#'
   },
   {
     title: 'News Website',
-    description: 'A modern news experience with categories, search, and rich content layouts.',
+    description: 'A responsive news platform with category filtering, search, and polished content presentation.',
     tech: ['React', 'Node.js', 'MongoDB'],
     github: '#',
     demo: '#'
   },
   {
     title: 'Love Calculator',
-    description: 'A playful web experience with a smooth, whimsical interface and delightful interactions.',
+    description: 'An interactive frontend experience built with smooth animations and modern UI patterns.',
     tech: ['HTML', 'CSS', 'JavaScript'],
     github: '#',
     demo: '#'
   }
 ];
 
-const certifications = [
-  { title: 'AI Engineering Fundamentals', issuer: 'Google', date: '2024', link: '#', category: 'AI' },
-  { title: 'Full Stack Web Development', issuer: 'FreeCodeCamp', date: '2024', link: '#', category: 'Web' },
-  { title: 'Machine Learning Specialization', issuer: 'Coursera', date: '2023', link: '#', category: 'ML' }
-];
+const certifications = [];
 
 const experiences = [
-  { title: 'AI/ML Developer', company: 'Freelance', period: '2024 – Present', description: 'Built intelligent web apps and ML prototypes for clients.', icon: BrainCircuit },
-  { title: 'Web Developer Intern', company: 'Startup', period: '2023 – 2024', description: 'Delivered frontend experiences and API integrations.', icon: Briefcase },
-  { title: 'Open Source Contributor', company: 'Community', period: '2022 – Present', description: 'Contributed to accessible UI packages and developer tools.', icon: Rocket }
+  { title: 'B.Tech CSE Student', company: 'Brainware University', period: '2024 – Present', description: 'Pursuing AI & ML coursework while building web and machine learning projects that solve real-world problems.', icon: BrainCircuit },
+  { title: 'Diploma Student', company: 'Birla Institute of Technology', period: '2020 – 2023', description: 'Developed a strong technical foundation in applied engineering, mathematics, and problem solving.', icon: Briefcase },
+  { title: 'Independent Developer', company: 'Self-driven Projects', period: '2023 – Present', description: 'Designed and delivered interactive applications using Python, React, and modern web technologies.', icon: Rocket }
 ];
 
 const achievements = [
-  { title: 'Hackathons', value: '5+ Wins' },
-  { title: 'Competitions', value: '10+ Participations' },
-  { title: 'Open Source', value: '20+ PRs' },
-  { title: 'Leadership', value: 'Student Tech Lead' },
-  { title: 'Research', value: '2 Publications' },
-  { title: 'Community', value: '1000+ Students Mentored' }
+  { title: 'AI Projects', value: 'Practical solutions for real problems' },
+  { title: 'Web Applications', value: 'Responsive and polished experiences' },
+  { title: 'Learning Mindset', value: 'Continuously improving skills' },
+  { title: 'Problem Solving', value: 'Technical and analytical focus' },
+  { title: 'Collaboration', value: 'Teamwork and communication' },
+  { title: 'Adaptability', value: 'Fast learner in new technologies' }
 ];
 
 const HeroScene = lazy(() => import('./components/HeroScene').then((module) => ({ default: module.HeroScene })));
@@ -106,7 +143,7 @@ function App() {
 
       <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/50 backdrop-blur-xl">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
-          <a href="#home" className="text-lg font-semibold tracking-wide text-white">AKASH<span className="text-brand">.</span></a>
+          <a href="#home" className="text-lg font-semibold tracking-wide text-white">{profile.name}<span className="text-brand">.</span></a>
           <div className="hidden items-center gap-6 md:flex">
             {navItems.map((item) => (
               <a key={item} href={`#${item.toLowerCase()}`} className={`text-sm transition ${activeSection.toLowerCase() === item.toLowerCase() ? 'text-brand' : 'text-gray-300 hover:text-white'}`}>
@@ -135,18 +172,18 @@ function App() {
         <section id="home" className="mx-auto grid min-h-[90vh] max-w-7xl items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-32">
           <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-2 text-sm text-brand">
-              <Sparkles size={16} /> Premium AI & ML Portfolio
+              <Sparkles size={16} /> {profile.introTag}
             </div>
             <h1 className="text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-7xl">
-              Hi, I&apos;m <span className="bg-gradient-to-r from-brand via-secondary to-accent bg-clip-text text-transparent">Akash</span>
+              Hi, I&apos;m <span className="bg-gradient-to-r from-brand via-secondary to-accent bg-clip-text text-transparent">{profile.name}</span>
             </h1>
             <div className="mt-5 text-2xl font-medium text-gray-300 sm:text-3xl">
-              <TypeAnimation sequence={['AI & Machine Learning Engineer', 1500, 'Full Stack Web Developer', 1500, 'Open Source Enthusiast', 1500]} repeat={Infinity} />
+              <TypeAnimation sequence={[...profile.roleTypes.flatMap((role) => [role, 1500])]} repeat={Infinity} />
             </div>
-            <p className="mt-6 max-w-xl text-lg text-gray-400">Building elegant, high-impact products at the intersection of machine learning, modern web experiences, and thoughtful design.</p>
+            <p className="mt-6 max-w-xl text-lg text-gray-400">{profile.heroDescription}</p>
             <div className="mt-8 flex flex-wrap gap-4">
               <a href="#projects" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-accent px-6 py-3 font-medium text-white transition hover:scale-105">View Projects <ArrowRight size={18} /></a>
-              <a href="/Akash_Resume.pdf" className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-6 py-3 font-medium text-gray-200 hover:bg-white/20">Download Resume <Download size={18} /></a>
+              <a href={profile.resumeLink} className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-6 py-3 font-medium text-gray-200 hover:bg-white/20">Download Resume <Download size={18} /></a>
               <a href="#contact" className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-6 py-3 font-medium text-accent">Contact Me <Mail size={18} /></a>
             </div>
           </motion.div>
@@ -162,13 +199,13 @@ function App() {
           <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-sm uppercase tracking-[0.35em] text-brand">About Me</p>
-              <h2 className="section-title">Crafting intelligent experiences with design-first thinking.</h2>
+              <h2 className="section-title">{profile.aboutTitle}</h2>
             </div>
-            <p className="section-subtitle">I am a Computer Science Engineering student focused on AI/ML, web technologies, and creating polished digital products for real-world impact.</p>
+            <p className="section-subtitle">{profile.aboutSubtitle}</p>
           </div>
           <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
             <div className="glass-panel rounded-[2rem] p-8">
-              <p className="text-lg leading-8 text-gray-300">I combine strong fundamentals in software engineering with a deep interest in machine learning, data-driven products, and modern frontend experiences. My work spans UI development, AI experiments, and building tools that feel as good as they perform.</p>
+              <p className="text-lg leading-8 text-gray-300">{profile.aboutDescription}</p>
               <div className="mt-8 flex flex-wrap gap-4 text-sm text-gray-400">
                 <span className="rounded-full border border-white/10 bg-white/10 px-3 py-2">Research & Development</span>
                 <span className="rounded-full border border-white/10 bg-white/10 px-3 py-2">Product Thinking</span>
@@ -256,20 +293,24 @@ function App() {
         <section id="education" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12">
             <p className="text-sm uppercase tracking-[0.35em] text-brand">Education</p>
-            <h2 className="section-title">Academic foundation with a strong focus on engineering and research.</h2>
+            <h2 className="section-title">Academic accomplishments that support engineering and AI work.</h2>
           </div>
-          <div className="glass-panel rounded-[2rem] p-8">
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div>
-                <h3 className="text-xl font-semibold text-white">Computer Science Engineering</h3>
-                <p className="mt-2 text-gray-400">Specialization in Artificial Intelligence and Machine Learning</p>
+          <div className="grid gap-6 lg:grid-cols-2">
+            {profile.education.map((item) => (
+              <div key={`${item.institution}-${item.period}`} className="glass-panel rounded-[2rem] p-8">
+                <div className="flex flex-col gap-4">
+                  <div>
+                    <h3 className="text-xl font-semibold text-white">{item.degree}</h3>
+                    {item.major && <p className="mt-2 text-gray-400">{item.major}</p>}
+                  </div>
+                  <div className="text-sm text-gray-400 space-y-1">
+                    <p>{item.institution}</p>
+                    <p>{item.period}</p>
+                    <p>{item.grade}</p>
+                  </div>
+                </div>
               </div>
-              <div className="text-sm text-gray-400">
-                <p>University: Tech University</p>
-                <p>Year: 2022 – 2026</p>
-                <p>CGPA: 8.7 / 10</p>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 
@@ -311,12 +352,18 @@ function App() {
           <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
             <div className="glass-panel rounded-[2rem] p-8">
               <p className="text-sm uppercase tracking-[0.35em] text-brand">Contact</p>
-              <h2 className="mt-3 text-3xl font-semibold text-white">Let&apos;s build something meaningful together.</h2>
-              <p className="mt-4 text-gray-400">Open to internships, freelance work, and collaborations around AI products and full-stack experiences.</p>
+              <h2 className="mt-3 text-3xl font-semibold text-white">{profile.contactTitle}</h2>
+              <p className="mt-4 text-gray-400">{profile.contactDescription}</p>
               <div className="mt-8 space-y-3 text-sm text-gray-300">
-                <a href="mailto:akash@example.com" className="flex items-center gap-3"><Mail size={16} /> akash@example.com</a>
-                <a href="https://github.com" className="flex items-center gap-3"><Github size={16} /> github.com/akash</a>
-                <a href="https://linkedin.com" className="flex items-center gap-3"><Linkedin size={16} /> linkedin.com/in/akash</a>
+                <a href={`mailto:${profile.email}`} className="flex items-center gap-3"><Mail size={16} /> {profile.email}</a>
+                <a href={profile.github} className="flex items-center gap-3"><Github size={16} /> {profile.github.replace('https://', '')}</a>
+                <a href={profile.linkedin} className="flex items-center gap-3"><Linkedin size={16} /> {profile.linkedin.replace('https://', '')}</a>
+                {profile.twitter && (
+                  <a href={profile.twitter} className="flex items-center gap-3"><Twitter size={16} /> {profile.twitter.replace('https://', '')}</a>
+                )}
+                {profile.instagram && (
+                  <a href={profile.instagram} className="flex items-center gap-3"><Instagram size={16} /> {profile.instagram.replace('https://', '')}</a>
+                )}
               </div>
             </div>
             <div className="glass-panel rounded-[2rem] p-8">
@@ -337,14 +384,14 @@ function App() {
       <footer className="border-t border-white/10 bg-slate-950/50 px-4 py-8 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <h3 className="text-lg font-semibold text-white">AKASH<span className="text-brand">.</span></h3>
-            <p className="mt-2 text-sm text-gray-400">Designed and built with React, Tailwind, Framer Motion, and Three.js.</p>
+            <h3 className="text-lg font-semibold text-white">{profile.name}<span className="text-brand">.</span></h3>
+            <p className="mt-2 text-sm text-gray-400">{profile.footerDescription}</p>
           </div>
           <div className="flex gap-4 text-gray-400">
-            <a href="https://github.com" className="hover:text-white"><Github size={18} /></a>
-            <a href="https://linkedin.com" className="hover:text-white"><Linkedin size={18} /></a>
-            <a href="https://twitter.com" className="hover:text-white"><Twitter size={18} /></a>
-            <a href="https://instagram.com" className="hover:text-white"><Instagram size={18} /></a>
+            <a href={profile.github} className="hover:text-white"><Github size={18} /></a>
+            <a href={profile.linkedin} className="hover:text-white"><Linkedin size={18} /></a>
+            {profile.twitter && <a href={profile.twitter} className="hover:text-white"><Twitter size={18} /></a>}
+            {profile.instagram && <a href={profile.instagram} className="hover:text-white"><Instagram size={18} /></a>}
           </div>
         </div>
       </footer>

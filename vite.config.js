@@ -10,9 +10,9 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg', 'og-image.svg'],
       manifest: {
-        name: 'Akash | AI & ML Portfolio',
-        short_name: 'Akash Portfolio',
-        description: 'Premium AI & ML portfolio for Akash.',
+        name: 'Akash Sarkar | AI & Web Developer',
+        short_name: 'Akash Sarkar',
+        description: 'Portfolio of Akash Sarkar, an AI and web development student building intelligent applications and modern software solutions.',
         theme_color: '#0B1120',
         background_color: '#0B1120',
         display: 'standalone',
