@@ -48,6 +48,13 @@ const profile = {
 
 const navItems = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Education', 'Certifications', 'Achievements', 'Contact'];
 
+const sectionMotion = {
+  initial: { opacity: 0, y: 40, scale: 0.99 },
+  whileInView: { opacity: 1, y: 0, scale: 1 },
+  viewport: { once: true, amount: 0.25 },
+  transition: { duration: 0.75, ease: 'easeOut' }
+};
+
 const stats = [
   { label: 'Projects Completed', value: 3 },
   { label: 'Technologies Covered', value: 20 },
@@ -138,6 +145,9 @@ function App() {
         <div className="absolute left-[-10%] top-0 h-64 w-64 rounded-full bg-brand/20 blur-3xl" />
         <div className="absolute bottom-0 right-[-5%] h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(11,17,32,0.9)_100%)]" />
+        <div className="absolute left-1/4 top-10 h-72 w-72 rounded-full bg-brand/10 blur-3xl animate-blob" />
+        <div className="absolute right-0 top-1/3 h-96 w-96 rounded-full bg-accent/10 blur-3xl animate-blob animation-delay-2000" />
+        <div className="absolute left-10 bottom-10 h-44 w-44 rounded-full bg-secondary/15 blur-3xl animate-blob animation-delay-1000" />
       </div>
 
       <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/50 backdrop-blur-xl">
@@ -168,7 +178,7 @@ function App() {
       </header>
 
       <main>
-        <section id="home" className="mx-auto grid min-h-[90vh] max-w-7xl items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-32">
+        <motion.section id="home" {...sectionMotion} className="mx-auto grid min-h-[90vh] max-w-7xl items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-32">
           <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
             <h1 className="text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-7xl">
               Hi, I&apos;m <span className="bg-gradient-to-r from-brand via-secondary to-accent bg-clip-text text-transparent">{profile.name}</span>
@@ -191,7 +201,7 @@ function App() {
           </motion.div>
         </section>
 
-        <section id="about" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+        <motion.section id="about" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-sm uppercase tracking-[0.35em] text-brand">About Me</p>
@@ -221,7 +231,7 @@ function App() {
           </div>
         </section>
 
-        <section id="skills" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+        <motion.section id="skills" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12">
             <p className="text-sm uppercase tracking-[0.35em] text-brand">Skills</p>
             <h2 className="section-title">Tools and technologies I use to build modern products.</h2>
@@ -240,7 +250,7 @@ function App() {
           </div>
         </section>
 
-        <section id="projects" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+        <motion.section id="projects" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-sm uppercase tracking-[0.35em] text-brand">Projects</p>
@@ -268,7 +278,7 @@ function App() {
           </div>
         </section>
 
-        <section id="experience" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+        <motion.section id="experience" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12">
             <p className="text-sm uppercase tracking-[0.35em] text-brand">Experience</p>
             <h2 className="section-title">A timeline of growth, learning, and building.</h2>
@@ -286,7 +296,7 @@ function App() {
           </div>
         </section>
 
-        <section id="education" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+        <motion.section id="education" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12">
             <p className="text-sm uppercase tracking-[0.35em] text-brand">Education</p>
             <h2 className="section-title">Academic accomplishments that support engineering and AI work.</h2>
@@ -310,7 +320,7 @@ function App() {
           </div>
         </section>
 
-        <section id="certifications" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+        <motion.section id="certifications" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12">
             <p className="text-sm uppercase tracking-[0.35em] text-brand">Certifications</p>
             <h2 className="section-title">Credentials earned across AI, web development, and cloud technologies.</h2>
@@ -329,7 +339,7 @@ function App() {
           </div>
         </section>
 
-        <section id="achievements" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+        <motion.section id="achievements" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12">
             <p className="text-sm uppercase tracking-[0.35em] text-brand">Achievements</p>
             <h2 className="section-title">Milestones across competitions, leadership, and research.</h2>
@@ -344,7 +354,7 @@ function App() {
           </div>
         </section>
 
-        <section id="contact" className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
+        <motion.section id="contact" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
             <div className="glass-panel rounded-[2rem] p-8">
               <p className="text-sm uppercase tracking-[0.35em] text-brand">Contact</p>

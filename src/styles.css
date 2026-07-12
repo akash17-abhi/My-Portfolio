@@ -36,6 +36,8 @@ body {
 
 .glass-panel {
   @apply border border-white/10 bg-white/10 backdrop-blur-xl shadow-2xl shadow-black/20;
+  transform-style: preserve-3d;
+  transition: transform 0.35s ease, background-color 0.35s ease, border-color 0.35s ease;
 }
 
 .section-title {
@@ -44,4 +46,20 @@ body {
 
 .section-subtitle {
   @apply max-w-2xl text-sm text-gray-400 md:text-base;
+}
+
+.animate-blob {
+  animation: blob 10s infinite alternate ease-in-out;
+  opacity: 0.65;
+}
+
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(20px, -15px) scale(1.08); }
+  66% { transform: translate(-18px, 18px) scale(0.96); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animation-delay-1000 { animation-delay: 1s; }
+.animation-delay-2000 { animation-delay: 2s; }
 }
