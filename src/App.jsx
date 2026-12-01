@@ -3,7 +3,7 @@ import Lenis from 'lenis';
 import { motion, AnimatePresence } from 'framer-motion';
 import { TypeAnimation } from 'react-type-animation';
 import CountUp from 'react-countup';
-import { ArrowRight, Download, Mail, Github, Linkedin, Twitter, Instagram, Menu, X, Sparkles, BrainCircuit, Rocket, BadgeCheck, Briefcase, Send } from 'lucide-react';
+import { ArrowRight, Download, Mail, Github, Linkedin, Twitter, Instagram, Menu, X, BrainCircuit, Rocket, Briefcase, Send } from 'lucide-react';
 import { Tilt } from 'react-tilt';
 
 const profile = {
@@ -15,7 +15,7 @@ const profile = {
     'Python Developer',
     'Problem Solver'
   ],
-  heroDescription: 'I am a B.Tech Computer Science Engineering student specializing in Artificial Intelligence and Machine Learning at Brainware University. I am passionate about AI, software development, and solving real-world problems through technology. I enjoy building intelligent web applications, continuously learning new technologies, and strengthening my skills in programming, machine learning, and modern software development.',
+  heroDescription: 'I build thoughtful web and AI-focused applications with Python, React, and a strong computer-science foundation. I am currently seeking internship and entry-level opportunities where I can contribute and grow.',
   resumeLink: '/resume.txt',
   email: 'akashsarkar.me.17@gmail.com',
   github: 'https://github.com/akash17-abhi',
@@ -23,8 +23,8 @@ const profile = {
   twitter: '',
   instagram: '',
   aboutTitle: 'About Me',
-  aboutSubtitle: 'Aspiring AI Engineer | Full-Stack Web Developer | Lifelong Learner',
-  aboutDescription: 'I am currently pursuing a Bachelor of Technology in Computer Science Engineering with a specialization in Artificial Intelligence and Machine Learning at Brainware University. I have a strong foundation in Python, Java, Object-Oriented Programming, Data Structures, Database Management Systems, SQL, Operating Systems, Computer Networks, and basic Cloud Computing. I enjoy developing AI-powered web applications and continuously improving my technical and problem-solving skills. My goal is to become an AI Engineer who builds innovative, scalable, and impactful software solutions that solve real-world challenges.',
+  aboutSubtitle: 'AI & ML student building practical, user-focused software.',
+  aboutDescription: 'I am pursuing a B.Tech in Computer Science Engineering with a specialization in Artificial Intelligence and Machine Learning at Brainware University. My foundation spans Python, Java, data structures, databases, operating systems, networks, and modern web development. I enjoy turning that knowledge into clear, useful applications and improving the details that make a product reliable and enjoyable to use.',
   contactTitle: 'Ready to collaborate on AI and software solutions.',
   contactDescription: 'Open to internships and full-stack development opportunities in artificial intelligence, machine learning, and modern web applications.',
   education: [
@@ -46,7 +46,7 @@ const profile = {
   footerDescription: 'Built with React, Tailwind CSS, Framer Motion, and Three.js.'
 };
 
-const navItems = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Education', 'Certifications', 'Achievements', 'Contact'];
+const navItems = ['Home', 'About', 'Skills', 'Projects', 'Experience', 'Education', 'Achievements', 'Contact'];
 
 const sectionMotion = {
   initial: { opacity: 0, y: 40, scale: 0.99 },
@@ -56,11 +56,10 @@ const sectionMotion = {
 };
 
 const stats = [
-  { label: 'Projects Completed', value: 3 },
-  { label: 'Technologies Covered', value: 20 },
-  { label: 'AI Concepts Explored', value: 8 },
-  { label: 'GitHub Repositories', value: 6 },
-  { label: 'Learning Hours', value: 1200 }
+  { label: 'Selected Projects', value: 3, suffix: '+' },
+  { label: 'Core Skill Areas', value: 6 },
+  { label: 'Current CGPA', value: 8.8, decimals: 1, suffix: ' / 10' },
+  { label: 'Academic Programs', value: 2 }
 ];
 
 const skills = [
@@ -77,26 +76,27 @@ const projects = [
     title: 'AI Resume Analyzer',
     description: 'A recruitment-focused application that extracts skills, analyzes resume structure, and provides actionable improvement suggestions using NLP.',
     tech: ['React', 'Flask', 'Python', 'Tailwind'],
-    github: '#',
-    demo: '#'
+    focus: 'NLP-powered resume feedback',
+    github: '',
+    demo: ''
   },
   {
     title: 'News Website',
     description: 'A responsive news platform with category filtering, search, and polished content presentation.',
     tech: ['React', 'Node.js', 'MongoDB'],
-    github: '#',
-    demo: '#'
+    focus: 'Search and category discovery',
+    github: '',
+    demo: ''
   },
   {
     title: 'Love Calculator',
     description: 'An interactive frontend experience built with smooth animations and modern UI patterns.',
     tech: ['HTML', 'CSS', 'JavaScript'],
-    github: '#',
-    demo: '#'
+    focus: 'Interactive UI and motion design',
+    github: '',
+    demo: ''
   }
 ];
-
-const certifications = [];
 
 const experiences = [
   { title: 'B.Tech CSE Student', company: 'Brainware University', period: '2024 – Present', description: 'Pursuing AI & ML coursework while building web and machine learning projects that solve real-world problems.', icon: BrainCircuit },
@@ -114,18 +114,22 @@ const achievements = [
 ];
 
 const HeroScene = lazy(() => import('./components/HeroScene').then((module) => ({ default: module.HeroScene })));
+const SiteBackgroundScene = lazy(() => import('./components/SiteBackgroundScene').then((module) => ({ default: module.SiteBackgroundScene })));
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('Home');
+  const [contactStatus, setContactStatus] = useState('');
+  const [showBackground3D, setShowBackground3D] = useState(false);
 
   useEffect(() => {
     const lenis = new Lenis({ duration: 1.2 });
+    let animationFrameId;
     const raf = (time) => {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      animationFrameId = requestAnimationFrame(raf);
     };
-    requestAnimationFrame(raf);
+    animationFrameId = requestAnimationFrame(raf);
 
     const sections = document.querySelectorAll('section[id]');
     const observer = new IntersectionObserver((entries) => {
@@ -136,11 +140,41 @@ function App() {
       });
     }, { threshold: 0.45 });
     sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    return () => {
+      cancelAnimationFrame(animationFrameId);
+      observer.disconnect();
+      lenis.destroy();
+    };
   }, []);
 
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)');
+    const updateBackground = () => setShowBackground3D(mediaQuery.matches);
+
+    updateBackground();
+    mediaQuery.addEventListener('change', updateBackground);
+    return () => mediaQuery.removeEventListener('change', updateBackground);
+  }, []);
+
+  const handleContactSubmit = (event) => {
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget);
+    const body = `Name: ${formData.get('name')}\nEmail: ${formData.get('email')}\n\n${formData.get('message')}`;
+
+    window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(formData.get('subject'))}&body=${encodeURIComponent(body)}`;
+    setContactStatus('Your email app should open with your message ready to send.');
+  };
+
   return (
-    <div className="min-h-screen bg-transparent text-white">
+    <div className="isolate min-h-screen bg-transparent text-white">
+      <a href="#main-content" className="skip-link">Skip to main content</a>
+      {showBackground3D && (
+        <Suspense fallback={null}>
+          <div className="pointer-events-none fixed inset-0 -z-10 hidden opacity-70 md:block" aria-hidden="true">
+            <SiteBackgroundScene />
+          </div>
+        </Suspense>
+      )}
       <div className="fixed inset-0 -z-10 overflow-hidden">
         <div className="absolute left-[-10%] top-0 h-64 w-64 rounded-full bg-brand/20 blur-3xl" />
         <div className="absolute bottom-0 right-[-5%] h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
@@ -153,21 +187,21 @@ function App() {
       <header className="sticky top-0 z-50 border-b border-white/10 bg-slate-950/50 backdrop-blur-xl">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
           <a href="#home" className="text-lg font-semibold tracking-wide text-white">{profile.name}<span className="text-brand">.</span></a>
-          <div className="hidden items-center gap-6 md:flex">
+          <div className="hidden items-center gap-6 lg:flex">
             {navItems.map((item) => (
-              <a key={item} href={`#${item.toLowerCase()}`} className={`text-sm transition ${activeSection.toLowerCase() === item.toLowerCase() ? 'text-brand' : 'text-gray-300 hover:text-white'}`}>
+              <a key={item} href={`#${item.toLowerCase()}`} aria-current={activeSection.toLowerCase() === item.toLowerCase() ? 'page' : undefined} className={`text-sm transition ${activeSection.toLowerCase() === item.toLowerCase() ? 'text-brand' : 'text-gray-300 hover:text-white'}`}>
                 {item}
               </a>
             ))}
           </div>
-          <button className="rounded-full border border-white/10 p-2 md:hidden" onClick={() => setMenuOpen(!menuOpen)}>
+          <button type="button" className="rounded-full border border-white/10 p-2 lg:hidden" onClick={() => setMenuOpen((isOpen) => !isOpen)} aria-expanded={menuOpen} aria-controls="mobile-navigation" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </nav>
         <AnimatePresence>
           {menuOpen && (
-            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-white/10 bg-slate-950/90 md:hidden">
-              <div className="flex flex-col gap-3 px-4 py-4">
+            <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden border-t border-white/10 bg-slate-950/90 lg:hidden">
+              <div id="mobile-navigation" className="flex flex-col gap-3 px-4 py-4">
                 {navItems.map((item) => (
                   <a key={item} href={`#${item.toLowerCase()}`} className="text-sm text-gray-300" onClick={() => setMenuOpen(false)}>{item}</a>
                 ))}
@@ -177,9 +211,10 @@ function App() {
         </AnimatePresence>
       </header>
 
-      <main>
+      <main id="main-content">
         <motion.section id="home" {...sectionMotion} className="mx-auto grid min-h-[90vh] max-w-7xl items-center gap-10 px-4 py-24 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-8 lg:py-32">
           <motion.div initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+            <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-brand/30 bg-brand/10 px-4 py-2 text-sm font-medium text-sky-100"><span className="h-2 w-2 rounded-full bg-accent shadow-[0_0_12px_rgba(34,211,238,0.9)]" /> Available for internships and entry-level roles</p>
             <h1 className="text-4xl font-semibold leading-tight text-white sm:text-5xl lg:text-7xl">
               Hi, I&apos;m <span className="bg-gradient-to-r from-brand via-secondary to-accent bg-clip-text text-transparent">{profile.name}</span>
             </h1>
@@ -199,7 +234,7 @@ function App() {
               <HeroScene />
             </Suspense>
           </motion.div>
-        </section>
+        </motion.section>
 
         <motion.section id="about" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -219,17 +254,17 @@ function App() {
               </div>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              {stats.map((stat, index) => (
+              {stats.map((stat) => (
                 <motion.div whileHover={{ y: -6, scale: 1.02 }} key={stat.label} className="glass-panel rounded-[1.5rem] p-6">
                   <div className="text-3xl font-semibold text-white">
-                    <CountUp end={stat.value} duration={2.5} />{index === 4 ? '+' : ''}
+                    <CountUp end={stat.value} decimals={stat.decimals ?? 0} duration={2.5} />{stat.suffix ?? ''}
                   </div>
                   <p className="mt-2 text-sm text-gray-400">{stat.label}</p>
                 </motion.div>
               ))}
             </div>
           </div>
-        </section>
+        </motion.section>
 
         <motion.section id="skills" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12">
@@ -248,7 +283,7 @@ function App() {
               </motion.div>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         <motion.section id="projects" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -265,18 +300,22 @@ function App() {
                   <div className="mb-5 h-36 rounded-[1.25rem] bg-gradient-to-br from-brand/40 via-secondary/30 to-accent/30" />
                   <h3 className="text-xl font-semibold text-white">{project.title}</h3>
                   <p className="mt-3 text-sm leading-7 text-gray-400">{project.description}</p>
+                  <p className="mt-4 border-l-2 border-accent/60 pl-3 text-xs font-medium uppercase tracking-[0.14em] text-sky-200">Focus: {project.focus}</p>
                   <div className="mt-5 flex flex-wrap gap-2">
                     {project.tech.map((tech) => <span key={tech} className="rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs text-gray-300">{tech}</span>)}
                   </div>
-                  <div className="mt-6 flex gap-3">
-                    <a href={project.github} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm text-gray-200">GitHub</a>
-                    <a href={project.demo} className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-accent px-4 py-2 text-sm text-white">Live Demo</a>
-                  </div>
+                  {(project.github || project.demo) && (
+                    <div className="mt-6 flex flex-wrap gap-3">
+                      {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm text-gray-200">GitHub</a>}
+                      {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-accent px-4 py-2 text-sm text-white">Live Demo</a>}
+                    </div>
+                  )}
+                  {!project.github && !project.demo && <p className="mt-6 text-sm text-gray-500">Source and demo links are available on request.</p>}
                 </motion.div>
               </Tilt>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         <motion.section id="experience" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12">
@@ -294,7 +333,7 @@ function App() {
               </motion.div>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         <motion.section id="education" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12">
@@ -318,26 +357,7 @@ function App() {
               </div>
             ))}
           </div>
-        </section>
-
-        <motion.section id="certifications" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <p className="text-sm uppercase tracking-[0.35em] text-brand">Certifications</p>
-            <h2 className="section-title">Credentials earned across AI, web development, and cloud technologies.</h2>
-          </div>
-          <div className="grid gap-6 md:grid-cols-3">
-            {certifications.map((cert, index) => (
-              <motion.div initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.08 }} key={cert.title} className="glass-panel rounded-[1.5rem] p-7">
-                <div className="mb-4 inline-flex rounded-full border border-accent/20 bg-accent/10 p-3 text-accent"><BadgeCheck size={18} /></div>
-                <h3 className="text-lg font-semibold text-white">{cert.title}</h3>
-                <p className="mt-2 text-sm text-gray-400">Issuer: {cert.issuer}</p>
-                <p className="mt-2 text-sm text-gray-400">Date: {cert.date}</p>
-                <p className="mt-2 text-sm text-gray-400">Category: {cert.category}</p>
-                <a href={cert.link} className="mt-6 inline-flex items-center gap-2 text-sm text-brand">View Credential <ArrowRight size={16} /></a>
-              </motion.div>
-            ))}
-          </div>
-        </section>
+        </motion.section>
 
         <motion.section id="achievements" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="mb-12">
@@ -352,7 +372,7 @@ function App() {
               </motion.div>
             ))}
           </div>
-        </section>
+        </motion.section>
 
         <motion.section id="contact" {...sectionMotion} className="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
@@ -362,8 +382,8 @@ function App() {
               <p className="mt-4 text-gray-400">{profile.contactDescription}</p>
               <div className="mt-8 space-y-3 text-sm text-gray-300">
                 <a href={`mailto:${profile.email}`} className="flex items-center gap-3"><Mail size={16} /> {profile.email}</a>
-                <a href={profile.github} className="flex items-center gap-3"><Github size={16} /> {profile.github.replace('https://', '')}</a>
-                <a href={profile.linkedin} className="flex items-center gap-3"><Linkedin size={16} /> {profile.linkedin.replace('https://', '')}</a>
+                <a href={profile.github} target="_blank" rel="noreferrer" className="flex items-center gap-3"><Github size={16} /> {profile.github.replace('https://', '')}</a>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-3"><Linkedin size={16} /> {profile.linkedin.replace('https://', '')}</a>
                 {profile.twitter && (
                   <a href={profile.twitter} className="flex items-center gap-3"><Twitter size={16} /> {profile.twitter.replace('https://', '')}</a>
                 )}
@@ -373,29 +393,34 @@ function App() {
               </div>
             </div>
             <div className="glass-panel rounded-[2rem] p-8">
-              <form className="space-y-4">
+              <form className="space-y-4" onSubmit={handleContactSubmit}>
                 <div className="grid gap-4 md:grid-cols-2">
-                  <input className="rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none ring-0" placeholder="Your Name" />
-                  <input className="rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none ring-0" placeholder="Email" />
+                  <label className="sr-only" htmlFor="contact-name">Your name</label>
+                  <input id="contact-name" name="name" autoComplete="name" required className="rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" placeholder="Your Name" />
+                  <label className="sr-only" htmlFor="contact-email">Email address</label>
+                  <input id="contact-email" name="email" type="email" autoComplete="email" required className="rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" placeholder="Email" />
                 </div>
-                <input className="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none ring-0" placeholder="Subject" />
-                <textarea rows="5" className="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none ring-0" placeholder="Message"></textarea>
-                <button className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-accent px-5 py-3 text-sm font-medium text-white">Send Message <Send size={16} /></button>
+                <label className="sr-only" htmlFor="contact-subject">Subject</label>
+                <input id="contact-subject" name="subject" required className="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" placeholder="Subject" />
+                <label className="sr-only" htmlFor="contact-message">Message</label>
+                <textarea id="contact-message" name="message" rows="5" required className="w-full rounded-2xl border border-white/10 bg-slate-950/70 px-4 py-3 text-sm outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/30" placeholder="Message" />
+                <button type="submit" className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand to-accent px-5 py-3 text-sm font-medium text-white">Send Message <Send size={16} /></button>
+                {contactStatus && <p className="text-sm text-gray-300" role="status">{contactStatus}</p>}
               </form>
             </div>
           </div>
-        </section>
+        </motion.section>
       </main>
 
       <footer className="border-t border-white/10 bg-slate-950/50 px-4 py-8 sm:px-6 lg:px-8">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
             <h3 className="text-lg font-semibold text-white">{profile.name}<span className="text-brand">.</span></h3>
-            <p className="mt-2 text-sm text-gray-400">{profile.footerDescription}</p>
+            <p className="mt-2 text-sm text-gray-400">© {new Date().getFullYear()} {profile.name}. {profile.footerDescription}</p>
           </div>
           <div className="flex gap-4 text-gray-400">
-            <a href={profile.github} className="hover:text-white"><Github size={18} /></a>
-            <a href={profile.linkedin} className="hover:text-white"><Linkedin size={18} /></a>
+            <a href={profile.github} target="_blank" rel="noreferrer" aria-label="GitHub profile" className="hover:text-white"><Github size={18} /></a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="hover:text-white"><Linkedin size={18} /></a>
             {profile.twitter && <a href={profile.twitter} className="hover:text-white"><Twitter size={18} /></a>}
             {profile.instagram && <a href={profile.instagram} className="hover:text-white"><Instagram size={18} /></a>}
           </div>
